@@ -1,0 +1,57 @@
+@startuml
+
+class GameSystemCollection
+{
+    PlayerModel Player
+    List<GameSystem> Systems
+
+    void OnPlayerStep()
+}
+
+class PlayerModel
+{
+    event OnStep
+
+    UnitModel PlayerCharacter
+
+    void MakeStep()
+}
+
+class PlayerPresenter
+{
+    InputSystem Input
+    PlayerModel Player
+    
+    void HandleInput()
+}
+
+abstract class GameSystem
+{
+    void Update()
+}
+
+class AgentSystem
+{
+    List<AgentModel> Agents
+
+    void Update()
+}
+
+class AgentModel
+{
+    AgentDescription Description
+    UnitModel Unit
+
+    void MakeStep()
+}
+
+"GameSystemCollection" --> PlayerModel
+"GameSystemCollection" o-- GameSystem
+
+GameSystem <|-- AgentSystem
+
+AgentSystem o-- AgentModel
+
+PlayerPresenter o-- PlayerModel
+
+@enduml
