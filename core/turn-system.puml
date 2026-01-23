@@ -1,0 +1,55 @@
+@startuml
+
+package "TurnSystem"
+{
+    class TurnSystem
+    {
+        -World world
+        -PlayerTurn playerHandler
+        -WorldTurn worldHandler
+        
+        +void ProcessPlayerTurn(EntityAction action)
+        +void ProcessWorldTurn()
+    }
+    
+    class PlayerTurn
+    {
+        -World world
+        -Entity player
+        
+        +void ExecuteAction(EntityAction action)
+    }
+    
+    class WorldTurn
+    {
+        -World world
+        -List<NPCAgent> nps
+        -EnvironmentSystem environment
+        
+        +void ProcessNPCTurns()
+        +void ProcessEnvironment()
+    }
+    
+    class NPCAgent
+    {
+        +Entity npc
+        -World world
+        
+        +EntityAction DecideAction()
+    }
+    
+    class EntityAction
+    {
+        +string Type
+        +...
+    }
+    
+    TurnSystem --> PlayerTurn
+    TurnSystem --> WorldTurn
+    
+    WorldTurn --> NPCAgent
+    PlayerTurn ..> EntityAction
+    NPCAgent ..> EntityAction
+}
+
+@enduml
