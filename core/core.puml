@@ -1,78 +1,28 @@
 @startuml
 
-class World 
-{
-    CharacterModel Character;
+class World {
+    TurnModel Turn;
+}
+
+class EffectModel {
+    int CurrentDuration;
+}
+
+class EffectPresenter {
+    TurnModel Turn;
+    EffectModel Effect;
     
-    List<NPCModel> NPCs;
+}
+
+class TurnModel {
+    +event OnTurn;
     
-    LandscapeModel Landscape;
+    int Count;    
+    void Tick();
 }
 
-class Game {
-    World World;
-    PlayerDirector PlayerDirector;
-    NPCDirector NPCDirector;
+class TurnPresenter {
+   +TurnModel model; 
 }
-
-class PlayerDirector 
-{
-    World world;
-
-    void Step();
-}
-
-class NPCDirector 
-{
-    World world;
-    
-    void Step();
-}
-
-class CharacterModel 
-{
-}
-
-class NPCModel 
-{
-    NPCDescription Description;
-}
-
-class EntityModel
-{
-    string Id;
-    Vector2 Position;
-}
-
-class LandscapeModel 
-{
-    GridModel grid;
-}
-
-class CellModel 
-{
-    Vector2 Position;
-    EntityModel Entity;
-    CellDescription Description;
-}
-
-class GridModel 
-{
-    CellModel[,] cells
-}
-
-EntityModel <|-- NPCModel 
-EntityModel <|-- CharacterModel
-
-World ---> CharacterModel 
-World ---> NPCModel
-World --> LandscapeModel
-Game --> World
-Game --> NPCDirector
-Game --> PlayerDirector
-
-LandscapeModel *--GridModel
-GridModel *-- CellModel 
-
 
 @enduml

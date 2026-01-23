@@ -1,0 +1,36 @@
+@startuml
+
+package DecisionTree 
+{   
+    class DecisionNode {
+    
+        List<DecisionTransition> Transitions;
+        List<DecisionAction> Actions;
+        
+        void Execute(UnitModel unit, World world);    
+    }
+    
+    class DecisionTransition {
+    
+        DecisionNode Next;
+        
+        DecisionCondition Condition;
+    }
+    
+    class DecisionCondition {
+        
+        bool Check(UnitModel unit, World world)
+    }
+    
+    class DecisionAction {
+        
+        void Execute(UnitModel unit, World world);
+    }
+    
+    DecisionTransition -- DecisionCondition
+    DecisionNode -- DecisionTransition
+    DecisionNode -- DecisionAction
+}
+
+
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+
+package Unit
+{
+    class AgentModel 
+    {
+        AgentDescription Description;
+        StateMachineModel stateMachine;
+        UnitModel unit;
+    }
+    
+    class UnitModel 
+    {
+        UnitDescription Description;
+        
+        InventoryModel Inventory;
+        StatsModel Stats;
+        AbilitiesModel Abilities;
+        EquipmentModel Equipment; 
+    }
+    
+    class AgentDescription 
+    {
+        DecisionNode Root;    
+    }
+    
+    AgentModel -- UnitModel
+    AgentModel -- AgentDescription
+}
+
+
+@enduml
